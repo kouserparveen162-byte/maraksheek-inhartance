@@ -1,0 +1,67 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Tue Apr 28 05:24:03 2026
+
+@author: Admin
+"""
+
+class MarkSheet:
+    
+    def __init__(self,O,T):
+        
+        self.O=O
+        self.T=T
+        
+    def Percentage(self):
+        
+        P=(float(self.O)/float(self.T))*100
+        return P
+    
+    def Grade(self):
+        
+        P=self.Percentage()
+        
+        if (P>=80):
+            G="A-1"
+        elif (P>=70):
+            G="A"
+        elif (P>=60):
+            G="B"
+        elif (P>=50):
+            G="C"
+        else:
+            G="Fail"
+            
+
+    
+    
+   # ---------child class-----------
+   
+class MarkSheetSub(MarkSheet):
+    
+    def __init__(self, O, T, X):
+        super().__init__(O, T)
+        self.X = X
+        
+   def  Percentage(self):
+        p=super().Percentage
+        R=P+self.X
+        
+        return  X
+       
+       
+       
+
+# ------------main program-------------        
+OBT=input("Enter Obt Marks")
+Total=input("Enter Total ")
+
+MarkObj=MarkSheet(OBT,Total)
+
+PER=MarkObj.Percentage()
+GRADE=MarkObj.Grade()
+ 
+
+print(" Oringnal Percentage and Grade ")
+print("Percentage ",PER)
+print("Grade ",GRADE)
